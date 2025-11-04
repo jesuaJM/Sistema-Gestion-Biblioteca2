@@ -298,7 +298,6 @@ El sistema ha sido diseñado siguiendo principios de usabilidad y está listo pa
 ## 👥 Contribuidores
 
 - Jesús Herazo Moreno
-- Tatiana Cabrera
 
 ---
 
@@ -311,14 +310,6 @@ Este proyecto es parte de un trabajo académico para la IberoAmericana.
 ## 🔗 Enlaces
 
 - **Repositorio GitHub:** https://github.com/jesuaJM/Sistema-Gestion-Biblioteca
-- **Prototipo Figma:** (Enlace a agregar)
-- **Pruebas Maze:** (Enlace a agregar)
-
----
-
-## 📞 Contacto
-
-Para más información sobre el proyecto, contactar a los integrantes del equipo.
 
 ---
 
