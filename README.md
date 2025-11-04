@@ -1,93 +1,85 @@
 # Sistema de Gestión de Biblioteca
-## Library Management System
 
-**Versión / Version:** 1.0  
-**Institución / Institution:** IberoAmericana  
-**Integrantes / Members:** Jesús Herazo Moreno – Tatiana Cabrera  
-**Programa / Program:** Ingeniería de Software  
-**Ciudad y año / City and year:** Medellín – 2025
+**Versión:** 1.0  
+**Institución:** IberoAmericana  
+**Integrantes:** Jesús Herazo Moreno – Tatiana Cabrera  
+**Programa:** Ingeniería de Software  
+**Ciudad y año:** Medellín – 2025
 
 ---
 
-## 📋 Descripción / Description
+## 📋 Descripción
 
 Sistema web para la gestión integral de recursos bibliográficos en instituciones educativas. Permite gestionar catálogo de libros, registrar préstamos, procesar devoluciones y generar reportes estadísticos.
 
-Web system for comprehensive management of bibliographic resources in educational institutions. Allows managing book catalog, registering loans, processing returns and generating statistical reports.
-
 ---
 
-## 🏗️ Arquitectura del Sistema / System Architecture
+## 🏗️ Arquitectura del Sistema
 
 ### Arquitectura MVC (Model-View-Controller)
 
 El sistema está implementado siguiendo el patrón arquitectónico MVC para garantizar separación de responsabilidades y mantenibilidad del código.
 
-The system is implemented following the MVC architectural pattern to ensure separation of concerns and code maintainability.
-
 ```
 SistemaBiblioteca/
 │
-├── index.html              # Página de inicio / Home page
-├── login.html               # Página de login / Login page
-├── menu.html                # Menú principal / Main menu
-├── libros.html              # Gestión de libros / Book management
-├── prestamos.html           # Registro de préstamos / Loan registration
-├── devoluciones.html        # Procesamiento de devoluciones / Return processing
-├── reportes.html            # Reportes y estadísticas / Reports and statistics
+├── index.html              # Página de inicio
+├── login.html               # Página de login
+├── registro.html            # Página de registro
+├── menu.html                # Menú principal
+├── libros.html              # Gestión de libros
+├── prestamos.html           # Registro de préstamos
+├── devoluciones.html        # Procesamiento de devoluciones
+├── reportes.html            # Reportes y estadísticas
 │
 ├── css/
-│   └── estilos.css         # Estilos globales / Global styles
+│   └── estilos.css         # Estilos globales
 │
 └── js/
-    ├── core/               # Componentes centrales / Core components
-    │   ├── Config.js       # Configuración del sistema / System configuration
-    │   └── DatabaseManager.js  # Singleton para gestión de datos / Singleton for data management
+    ├── core/               # Componentes centrales
+    │   ├── Config.js       # Configuración del sistema
+    │   └── DatabaseManager.js  # Singleton para gestión de datos
     │
-    ├── models/             # Modelos de datos / Data models
-    │   ├── Libro.js        # Modelo Libro / Book model
-    │   ├── Prestamo.js     # Modelo Préstamo / Loan model
-    │   └── Usuario.js      # Modelo Usuario / User model
+    ├── models/             # Modelos de datos
+    │   ├── Libro.js        # Modelo Libro
+    │   ├── Prestamo.js     # Modelo Préstamo
+    │   └── Usuario.js      # Modelo Usuario
     │
     ├── dao/                # Data Access Objects
-    │   ├── LibroDAO.js     # DAO para libros / Book DAO
-    │   ├── PrestamoDAO.js  # DAO para préstamos / Loan DAO
-    │   └── UsuarioDAO.js   # DAO para usuarios / User DAO
+    │   ├── LibroDAO.js     # DAO para libros
+    │   ├── PrestamoDAO.js  # DAO para préstamos
+    │   └── UsuarioDAO.js   # DAO para usuarios
     │
-    ├── views/              # Vistas / Views
-    │   ├── LibroView.js    # Vista de libros / Book view
-    │   ├── PrestamoView.js # Vista de préstamos / Loan view
-    │   ├── DevolucionView.js  # Vista de devoluciones / Return view
-    │   └── ReporteView.js  # Vista de reportes / Report view
+    ├── views/              # Vistas
+    │   ├── LibroView.js    # Vista de libros
+    │   ├── PrestamoView.js # Vista de préstamos
+    │   ├── DevolucionView.js  # Vista de devoluciones
+    │   └── ReporteView.js  # Vista de reportes
     │
-    ├── controllers/        # Controladores / Controllers
-    │   ├── LibroController.js      # Controlador de libros / Book controller
-    │   ├── PrestamoController.js   # Controlador de préstamos / Loan controller
-    │   ├── DevolucionController.js # Controlador de devoluciones / Return controller
-    │   └── ReporteController.js    # Controlador de reportes / Report controller
+    ├── controllers/        # Controladores
+    │   ├── LibroController.js      # Controlador de libros
+    │   ├── PrestamoController.js   # Controlador de préstamos
+    │   ├── DevolucionController.js # Controlador de devoluciones
+    │   └── ReporteController.js    # Controlador de reportes
     │
-    ├── main.js             # Punto de entrada principal / Main entry point
-    └── datos.js            # Datos de ejemplo / Example data (compatibilidad / compatibility)
+    ├── main.js             # Punto de entrada principal
+    └── datos.js            # Datos de ejemplo (compatibilidad)
 ```
 
 ---
 
-## 🎯 Patrones de Diseño Aplicados / Applied Design Patterns
+## 🎯 Patrones de Diseño Aplicados
 
 ### 1. Singleton (DatabaseManager)
 
-**Ubicación / Location:** `js/core/DatabaseManager.js`
+**Ubicación:** `js/core/DatabaseManager.js`
 
-**Justificación / Justification:**
+**Justificación:**
 - Garantiza una única instancia para gestionar el acceso a localStorage
 - Evita múltiples conexiones y mantiene la consistencia de datos
 - Optimiza el uso de recursos del navegador
 
-- Ensures a single instance to manage localStorage access
-- Prevents multiple connections and maintains data consistency
-- Optimizes browser resource usage
-
-**Implementación / Implementation:**
+**Implementación:**
 ```javascript
 class DatabaseManager {
     static instance = null;
@@ -103,18 +95,14 @@ class DatabaseManager {
 
 ### 2. DAO (Data Access Object)
 
-**Ubicación / Location:** `js/dao/`
+**Ubicación:** `js/dao/`
 
-**Justificación / Justification:**
+**Justificación:**
 - Separa la lógica de acceso a datos de la lógica de negocio
 - Facilita el cambio de fuente de datos (localStorage → API → Base de datos)
 - Permite reutilización y mantenimiento más sencillo
 
-- Separates data access logic from business logic
-- Facilitates changing data source (localStorage → API → Database)
-- Allows reuse and easier maintenance
-
-**Implementación / Implementation:**
+**Implementación:**
 ```javascript
 class LibroDAO {
     constructor(dbManager) {
@@ -130,16 +118,12 @@ class LibroDAO {
 
 ### 3. MVC (Model-View-Controller)
 
-**Justificación / Justification:**
+**Justificación:**
 - **Model:** Representa los datos y lógica de negocio
 - **View:** Maneja la presentación y la interacción con el usuario
 - **Controller:** Coordina entre Model y View, maneja la lógica de aplicación
 
-- **Model:** Represents data and business logic
-- **View:** Handles presentation and user interaction
-- **Controller:** Coordinates between Model and View, handles application logic
-
-**Flujo de datos / Data flow:**
+**Flujo de datos:**
 ```
 Usuario → View → Controller → DAO → DatabaseManager → localStorage
 Usuario ← View ← Controller ← DAO ← DatabaseManager ← localStorage
@@ -147,7 +131,7 @@ Usuario ← View ← Controller ← DAO ← DatabaseManager ← localStorage
 
 ---
 
-## 📊 Casos de Uso Implementados / Implemented Use Cases
+## 📊 Casos de Uso Implementados
 
 | Actor | Caso de Uso | Archivos Relacionados | Estado |
 |-------|-------------|----------------------|--------|
@@ -158,24 +142,21 @@ Usuario ← View ← Controller ← DAO ← DatabaseManager ← localStorage
 
 ---
 
-## 🚀 Instalación y Uso / Installation and Usage
+## 🚀 Instalación y Uso
 
-### Requisitos / Requirements
+### Requisitos
 - Navegador web moderno (Chrome, Firefox, Edge, Safari)
 - No requiere servidor web (funciona abriendo archivos HTML directamente)
 
-- Modern web browser (Chrome, Firefox, Edge, Safari)
-- No web server required (works by opening HTML files directly)
+### Instalación
 
-### Instalación / Installation
-
-1. **Clonar o descargar el repositorio / Clone or download repository:**
+1. **Clonar o descargar el repositorio:**
    ```bash
    git clone https://github.com/jesuaJM/Sistema-Gestion-Biblioteca.git
    cd Sistema-Gestion-Biblioteca
    ```
 
-2. **Abrir en el navegador / Open in browser:**
+2. **Abrir en el navegador:**
    - Abrir `index.html` directamente en el navegador
    - O usar un servidor local (opcional):
      ```bash
@@ -186,31 +167,25 @@ Usuario ← View ← Controller ← DAO ← DatabaseManager ← localStorage
      npx http-server
      ```
 
-3. **Credenciales de prueba / Test credentials:**
-   - Usuario / Username: `admin`
-   - Contraseña / Password: `1234`
+3. **Credenciales de prueba:**
+   - Usuario: `admin`
+   - Contraseña: `1234`
 
-### Uso / Usage
+### Uso
 
-1. Iniciar sesión con las credenciales de prueba
+1. Iniciar sesión con las credenciales de prueba o registrarse
 2. Navegar por el menú principal
 3. Gestionar libros, préstamos, devoluciones y reportes
 
-1. Login with test credentials
-2. Navigate through main menu
-3. Manage books, loans, returns and reports
-
 ---
 
-## 💾 Almacenamiento de Datos / Data Storage
+## 💾 Almacenamiento de Datos
 
 El sistema utiliza **localStorage** del navegador para simular una base de datos. Los datos persisten entre sesiones del navegador.
 
-The system uses browser's **localStorage** to simulate a database. Data persists between browser sessions.
+### Estructura de Datos
 
-### Estructura de Datos / Data Structure
-
-**Libros / Books:**
+**Libros:**
 ```javascript
 {
     id: number,
@@ -221,7 +196,7 @@ The system uses browser's **localStorage** to simulate a database. Data persists
 }
 ```
 
-**Préstamos / Loans:**
+**Préstamos:**
 ```javascript
 {
     id: number,
@@ -234,9 +209,20 @@ The system uses browser's **localStorage** to simulate a database. Data persists
 }
 ```
 
+**Usuarios:**
+```javascript
+{
+    id: number,
+    nombre: string,
+    correo: string,
+    rol: string,
+    contraseña: string
+}
+```
+
 ---
 
-## 🔧 Tecnologías Utilizadas / Technologies Used
+## 🔧 Tecnologías Utilizadas
 
 - **HTML5** - Estructura de páginas
 - **CSS3** - Estilos y diseño responsive
@@ -245,9 +231,9 @@ The system uses browser's **localStorage** to simulate a database. Data persists
 
 ---
 
-## 📝 Modelo de Base de Datos / Database Model
+## 📝 Modelo de Base de Datos
 
-### Entidades / Entities
+### Entidades
 
 **Usuarios:**
 - id_usuario (PK)
@@ -277,7 +263,7 @@ The system uses browser's **localStorage** to simulate a database. Data persists
 - fecha
 - descripcion
 
-### Relaciones / Relationships
+### Relaciones
 
 - Un usuario puede tener varios préstamos (1:N)
 - Un libro puede estar en cero o un préstamo activo (1:0..1)
@@ -285,23 +271,22 @@ The system uses browser's **localStorage** to simulate a database. Data persists
 
 ---
 
-## 🧪 Pruebas de Usabilidad / Usability Testing
+## 🧪 Pruebas de Usabilidad
 
 El sistema ha sido diseñado siguiendo principios de usabilidad y está listo para pruebas con usuarios finales.
 
-The system has been designed following usability principles and is ready for testing with end users.
-
-### Tareas de Prueba / Test Tasks
+### Tareas de Prueba
 
 1. Iniciar sesión
-2. Buscar un libro
-3. Registrar un préstamo
-4. Registrar una devolución
-5. Generar un reporte
+2. Registrar un nuevo usuario
+3. Buscar un libro
+4. Registrar un préstamo
+5. Registrar una devolución
+6. Generar un reporte
 
 ---
 
-## 📚 Referencias / References
+## 📚 Referencias
 
 - **Arquitectura MVC:** Patrón arquitectónico estándar para aplicaciones web
 - **Patrón Singleton:** Design Patterns: Elements of Reusable Object-Oriented Software (Gang of Four)
@@ -310,36 +295,31 @@ The system has been designed following usability principles and is ready for tes
 
 ---
 
-## 👥 Contribuidores / Contributors
+## 👥 Contribuidores
 
 - Jesús Herazo Moreno
 - Tatiana Cabrera
 
 ---
 
-## 📄 Licencia / License
+## 📄 Licencia
 
 Este proyecto es parte de un trabajo académico para la IberoAmericana.
 
-This project is part of an academic work for IberoAmericana.
-
 ---
 
-## 🔗 Enlaces / Links
+## 🔗 Enlaces
 
 - **Repositorio GitHub:** https://github.com/jesuaJM/Sistema-Gestion-Biblioteca
-- **Prototipo Figma:** (Enlace a agregar / Link to add)
-- **Pruebas Maze:** (Enlace a agregar / Link to add)
+- **Prototipo Figma:** (Enlace a agregar)
+- **Pruebas Maze:** (Enlace a agregar)
 
 ---
 
-## 📞 Contacto / Contact
+## 📞 Contacto
 
 Para más información sobre el proyecto, contactar a los integrantes del equipo.
 
-For more information about the project, contact the team members.
-
 ---
 
-**Última actualización / Last update:** Enero 2025
-
+**Última actualización:** Enero 2025
