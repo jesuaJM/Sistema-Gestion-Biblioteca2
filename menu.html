@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Biblioteca</h1>
+            <nav>
+                <a href="menu.html" class="nav-link active">Menú</a>
+                <a href="libros.html" class="nav-link">Libros</a>
+                <a href="prestamos.html" class="nav-link">Préstamos</a>
+                <a href="devoluciones.html" class="nav-link">Devoluciones</a>
+                <a href="reportes.html" class="nav-link">Reportes</a>
+            </nav>
+        </header>
+        <main>
+            <div class="menu-grid">
+                <a href="libros.html" class="menu-card">
+                    <h2>📚 Libros</h2>
+                    <p>Gestionar catálogo de libros</p>
+                </a>
+                <a href="prestamos.html" class="menu-card">
+                    <h2>📖 Préstamos</h2>
+                    <p>Registrar préstamos de libros</p>
+                </a>
+                <a href="devoluciones.html" class="menu-card">
+                    <h2>↩️ Devoluciones</h2>
+                    <p>Procesar devoluciones</p>
+                </a>
+                <a href="reportes.html" class="menu-card">
+                    <h2>📊 Reportes</h2>
+                    <p>Ver reportes y estadísticas</p>
+                </a>
+            </div>
+        </main>
+    </div>
+    <!-- Cargar scripts básicos -->
+    <!-- Load basic scripts -->
+    <script src="js/core/Config.js"></script>
+    <script src="js/core/DatabaseManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+

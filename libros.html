@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Libros - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Biblioteca</h1>
+            <nav>
+                <a href="menu.html" class="nav-link">Menú</a>
+                <a href="libros.html" class="nav-link active">Libros</a>
+                <a href="prestamos.html" class="nav-link">Préstamos</a>
+                <a href="devoluciones.html" class="nav-link">Devoluciones</a>
+                <a href="reportes.html" class="nav-link">Reportes</a>
+            </nav>
+        </header>
+        <main>
+            <div class="section-header">
+                <h2>Gestión de Libros</h2>
+                <button class="btn btn-primary" id="btnAgregarLibro">Agregar Libro</button>
+            </div>
+            <div class="table-container">
+                <table id="tablaLibros">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>ISBN</th>
+                            <th>Disponible</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyLibros">
+                        <!-- Los libros se cargarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para agregar/editar libro -->
+    <div id="modalLibro" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitulo">Agregar Libro</h2>
+            <form id="formLibro">
+                <div class="form-group">
+                    <label for="titulo">Título:</label>
+                    <input type="text" id="titulo" name="titulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="autor">Autor:</label>
+                    <input type="text" id="autor" name="autor" required>
+                </div>
+                <div class="form-group">
+                    <label for="isbn">ISBN:</label>
+                    <input type="text" id="isbn" name="isbn" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cargar scripts en orden: Core -> Models -> DAO -> Views -> Controllers -> Main -->
+    <!-- Load scripts in order: Core -> Models -> DAO -> Views -> Controllers -> Main -->
+    <script src="js/core/Config.js"></script>
+    <script src="js/core/DatabaseManager.js"></script>
+    <script src="js/models/Libro.js"></script>
+    <script src="js/models/Prestamo.js"></script>
+    <script src="js/models/Usuario.js"></script>
+    <script src="js/dao/LibroDAO.js"></script>
+    <script src="js/dao/PrestamoDAO.js"></script>
+    <script src="js/dao/UsuarioDAO.js"></script>
+    <script src="js/views/LibroView.js"></script>
+    <script src="js/controllers/LibroController.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+

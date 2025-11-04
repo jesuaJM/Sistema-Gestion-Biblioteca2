@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Biblioteca</h1>
+            <nav>
+                <a href="menu.html" class="nav-link">Menú</a>
+                <a href="libros.html" class="nav-link">Libros</a>
+                <a href="prestamos.html" class="nav-link active">Préstamos</a>
+                <a href="devoluciones.html" class="nav-link">Devoluciones</a>
+                <a href="reportes.html" class="nav-link">Reportes</a>
+            </nav>
+        </header>
+        <main>
+            <div class="section-header">
+                <h2>Registro de Préstamos</h2>
+                <button class="btn btn-primary" id="btnNuevoPrestamo">Nuevo Préstamo</button>
+            </div>
+            <div class="table-container">
+                <table id="tablaPrestamos">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Libro</th>
+                            <th>Usuario</th>
+                            <th>Fecha Préstamo</th>
+                            <th>Fecha Devolución</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPrestamos">
+                        <!-- Los préstamos se cargarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para nuevo préstamo -->
+    <div id="modalPrestamo" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Nuevo Préstamo</h2>
+            <form id="formPrestamo">
+                <div class="form-group">
+                    <label for="prestamoLibro">Libro:</label>
+                    <select id="prestamoLibro" name="libro" required>
+                        <option value="">Seleccionar libro...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="prestamoUsuario">Usuario:</label>
+                    <input type="text" id="prestamoUsuario" name="usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="fechaDevolucion">Fecha de Devolución:</label>
+                    <input type="date" id="fechaDevolucion" name="fechaDevolucion" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Registrar Préstamo</button>
+                    <button type="button" class="btn btn-secondary" id="btnCancelarPrestamo">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cargar scripts en orden: Core -> Models -> DAO -> Views -> Controllers -> Main -->
+    <!-- Load scripts in order: Core -> Models -> DAO -> Views -> Controllers -> Main -->
+    <script src="js/core/Config.js"></script>
+    <script src="js/core/DatabaseManager.js"></script>
+    <script src="js/models/Libro.js"></script>
+    <script src="js/models/Prestamo.js"></script>
+    <script src="js/models/Usuario.js"></script>
+    <script src="js/dao/LibroDAO.js"></script>
+    <script src="js/dao/PrestamoDAO.js"></script>
+    <script src="js/dao/UsuarioDAO.js"></script>
+    <script src="js/views/PrestamoView.js"></script>
+    <script src="js/controllers/PrestamoController.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+
